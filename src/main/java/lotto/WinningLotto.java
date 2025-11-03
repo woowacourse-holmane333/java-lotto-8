@@ -15,4 +15,8 @@ public class WinningLotto {
     public int getBonusNumber() {
         return this.bonusNumber;
     }
+    public boolean contains(int number) {
+        return this.winningLotto.getNumbers().contains(number);
+    }
+
 }
