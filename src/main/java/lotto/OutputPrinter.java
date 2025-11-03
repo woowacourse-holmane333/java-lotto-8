@@ -22,4 +22,23 @@ public class OutputPrinter {
                 .collect(Collectors.toList());
         return sortedNumbers.toString();
     }
+
+    public static void printStatisticsHeader() {
+        System.out.println("\n당첨 통계\n---");
+    }
+
+    public static void printStatistics(Map<Rank, Integer> statistics) {
+        for (Rank rank : Rank.values()) {
+            if (rank == Rank.NONE) continue;
+
+            System.out.printf("%s - %d개\n",
+                    rank.getDescription(),
+                    statistics.getOrDefault(rank, 0)
+            );
+        }
+    }
+
+    public static void printProfitRate(double profitRate) {
+        System.out.printf("총 수익률은 %.1f%%입니다.\n", profitRate);
+    }
 }

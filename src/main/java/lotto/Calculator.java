@@ -17,4 +17,17 @@ public class Calculator {
         }
         return statistics;
     }
+
+    public double calculateProfitRate(Map<Rank, Integer> statistics, int purchaseAmount) {
+        long totalPrize = 0;
+        for (Map.Entry<Rank, Integer> entry : statistics.entrySet()) {
+            totalPrize += (long) entry.getKey().getPrize() * entry.getValue();
+        }
+
+        if (purchaseAmount == 0) {
+            return 0.0;
+        }
+
+        return (double) totalPrize / purchaseAmount * 100.0;
+    }
 }
